@@ -1,6 +1,7 @@
 import pygame
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
+from player import Player
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -18,12 +19,17 @@ def main():
 
     dt = 0
 
+    player = Player(x=SCREEN_WIDTH / 2, y=SCREEN_HEIGHT / 2)
+
     while running:
         log_state()
         for event in pygame.event.get():
             pass
         # Fill the screen with black
         screen.fill(black)
+
+        # Draw the player before updating its position
+        player.draw(screen)
 
         # Update the display to make the changes visible
         pygame.display.flip() # or pygame.display.update()
@@ -35,6 +41,8 @@ def main():
         clock.tick(60)
         dt = clock.tick() / 1000.0
         print(dt)
+
+    
 
 if __name__ == "__main__":
     main()
