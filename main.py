@@ -24,22 +24,21 @@ def main():
     while running:
         log_state()
         for event in pygame.event.get():
-            pass
+            if event.type == pygame.QUIT:
+                return
         # Fill the screen with black
         screen.fill(black)
 
         # Draw the player before updating its position
         player.draw(screen)
 
+        # Update the player's position and rotation based on input
+        player.update(dt)
+
         # Update the display to make the changes visible
         pygame.display.flip() # or pygame.display.update()
-
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                return
             
-        clock.tick(60)
-        dt = clock.tick() / 1000.0
+        dt = clock.tick(60) / 1000.0
         print(dt)
 
     
