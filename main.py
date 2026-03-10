@@ -19,8 +19,16 @@ def main():
 
     dt = 0
 
+    updatable = pygame.sprite.Group()
+
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+
     player = Player(x=SCREEN_WIDTH / 2, y=SCREEN_HEIGHT / 2)
 
+
+    # Main game loop
     while running:
         log_state()
         for event in pygame.event.get():
@@ -29,11 +37,12 @@ def main():
         # Fill the screen with black
         screen.fill(black)
 
-        # Draw the player before updating its position
-        player.draw(screen)
+        # This draws all objects in the drawable group. Draw the player before updating its position.
+        for object in drawable:
+            object.draw(screen)
 
-        # Update the player's position and rotation based on input
-        player.update(dt)
+        # Using the group updatable, this updates player, asteroids, bullets, etc. after drawing them. This way, the player will be drawn in its current position before moving to the next position.
+        updatable.update(dt)
 
         # Update the display to make the changes visible
         pygame.display.flip() # or pygame.display.update()
