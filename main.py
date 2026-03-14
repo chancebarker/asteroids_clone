@@ -1,9 +1,12 @@
+import sys
 import pygame
+from shot import Shot
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
 from player import Player
 from asteroids import Asteroids
 from asteroidfield import AsteroidField
+from logger import log_event
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -27,10 +30,14 @@ def main():
 
     asteroids = pygame.sprite.Group()
 
+    shots = pygame.sprite.Group()
+
 
     Player.containers = (updatable, drawable)
 
     Asteroids.containers = (updatable, drawable, asteroids)
+
+    Shot.containers = (updatable, drawable, shots)
 
     AsteroidField.containers = (updatable)
 
@@ -54,6 +61,14 @@ def main():
 
         # Using the group updatable, this updates player, asteroids, bullets, etc. after drawing them. This way, the player will be drawn in its current position before moving to the next position.
         updatable.update(dt)
+
+        # Check for collisions between the player and asteroids
+        for asteroid in asteroids:
+            if player.collides_with(asteroid):
+                log_event("player_hit")
+                print("Game Over!")
+                sys.exit()
+
 
         # Update the display to make the changes visible
         pygame.display.flip() # or pygame.display.update()
