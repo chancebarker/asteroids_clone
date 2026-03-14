@@ -62,12 +62,21 @@ def main():
         # Using the group updatable, this updates player, asteroids, bullets, etc. after drawing them. This way, the player will be drawn in its current position before moving to the next position.
         updatable.update(dt)
 
+        # Check for collisions between shots and asteroids
+        for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.split()
+                    shot.kill()
+
         # Check for collisions between the player and asteroids
         for asteroid in asteroids:
             if player.collides_with(asteroid):
                 log_event("player_hit")
                 print("Game Over!")
                 sys.exit()
+
 
 
         # Update the display to make the changes visible
